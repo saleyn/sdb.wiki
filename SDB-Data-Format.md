@@ -1,7 +1,5 @@
 ## SDB Data Format ##
 
-Note: the format described below is for the new release but not currently implemented!
-
 SDB files are stored in the file system using the following naming convention:
 
 ```
