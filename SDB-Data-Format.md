@@ -1,11 +1,11 @@
-## SecDB Data Format ##
+## SDB Data Format ##
 
 Note: the format described below is for the new release but not currently implemented!
 
-SecDB files are stored in the file system using the following naming convention:
+SDB files are stored in the file system using the following naming convention:
 
 ```
-ROOT_DIR   - variable holding the root of the SecDB directory tree
+ROOT_DIR   - variable holding the root of the SDB directory tree
 
 ${ROOT_DIR}/EXCHANGE/SYMBOL/YYYY/MM/YYYYMMDD.INSTRUMENT.sdb
 
@@ -21,7 +21,7 @@ where:
 Add PxLevels.Count
 
 ### Data Types ###
-Note: SecDB uses [Little Endian](https://en.wikipedia.org/wiki/Endianness#Little-endian)
+Note: SDB uses [Little Endian](https://en.wikipedia.org/wiki/Endianness#Little-endian)
 format for serialization.
 
 | Type     | Description                                                                |
@@ -84,7 +84,7 @@ File Header is stored in ASCII format separated from the rest of the binary data
 Required fields are given in the order listed below. The header may contain optional fields
 immediately after the required section and before the terminating ``\n\n``.
 ```bash
-#!/usr/bin/env secdb
+#!/usr/bin/env sdb
 version:  2
 utc-date: 2012-01-15 (+0900 KST)
 exchange: KRX
