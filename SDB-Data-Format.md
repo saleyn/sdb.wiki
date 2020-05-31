@@ -104,6 +104,7 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | depth    | Int                   |  Y  | Max depth of mkt quotes (1..16) |
 | px-step  | Float                 |  Y  | Instrument's min price step     |
 | uuid     | String                |  Y  | Company-generated uniq file ID  |
+
 (*) The date corresponds to the beginning of market data hours in UTC. The time zone is
 expressed as the `+/-` sign followed by `HHMM` offset and the symbolic acronym of the time zone name.
 
@@ -118,6 +119,7 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 | DataOffset  | uint32   | Offset to data (*)                                 |
 | StreamCount | byte     | Number of streams (excluding mandatory StreamID=0) |
 | StreamMetas | struct[] | Array of StreamMeta                                |
+
 (*) - used for validating that the position of data begins immediately
 after the end of metadata. Used for file integrity checking.
 
@@ -153,6 +155,7 @@ after the end of metadata. Used for file integrity checking.
 | StartTime   | int32    | Offset (sec) since UTC midnight (1) |
 | CandleCount | uint32   | Total number of candles             |
 | DataOffset  | uint32   | Offset of candle data in file (2)   |
+
 1. The candles cover a continuous homogeneous time interval beginning with
 `StartTime` and lasting for `CandleCount` candle intervals of the given `Resolution`.
 2. The offset is specified from the beginning of file.
@@ -175,6 +178,7 @@ after the end of metadata. Used for file integrity checking.
 | Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | MagicConst | uint32 | 0xABBABABA (*)                                |
+
 (*) This constant value signifies beginning of data streams.
 
 ## Stream Data ##
@@ -212,6 +216,7 @@ since UTC midnight of current file's date.
 | BidCount   | bit{0:3}  | Count of bids in PxLevel items |
 | AskCount   | bit{4:7}  | Count of asks in PxLevel items |
 | PxLevels   | struct[]  | Array of PxLevel (*)           |
+
 (*) `PxLevels` array is composed of `BidCount` bids followed by `AskCount` asks
 all sorted in the ascending order. The value of the _first_ bid price in the `PxLevels`
 array depends on the following rule:
@@ -235,6 +240,7 @@ PxLevels = [{58, 20}, {60, 15},  // Bids, best bid price is 60, level[2] price i
 | ---------- | -------- | --------------------------- |
 | Price      | leb128   | Price (in price steps) (*)  |
 | Quantity   | leb128   | Bid Qty (>0), Ask Qty (>0)  |
+
 (*) See the note above for the value of the first price in the PxLevels array.
 For every subsequent price at position `N` in the Quote array, the value is the
 difference between `[N-1]` and `[N]` price values expressed in price steps.
@@ -259,6 +265,7 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 | Qty        | leb128   | Trade quantity (optional)                                                 |
 | TradeID    | uleb128  | Trade identifier (optional)                                               |
 | OrderID    | uleb128  | Order identifier corresponding to this trade (optional)                   |
+
 (*) The encoding of the trade `Price` value is determined by the following rule:
 
 * If this is the first Trade sample being written after the Second sample,
@@ -289,6 +296,7 @@ This message indicates an order-related event
 | Price      | leb128   | Order Price (in price steps) (*)             |
 | Qty        | leb128   | Order Quantity or remaining quantity         |
 | OldOrderID | leb128   | Old OrderID for replacement orders           |
+
 (*) Price encoding follows the same rule as for `Trades.Price`.
 
 ### Summary Stream ###
